@@ -32,6 +32,7 @@ VIEW MODEL
 
 
 VISTA
+
     struct ListView: View {
     @ObservedObject var model = ViewModel()
     
