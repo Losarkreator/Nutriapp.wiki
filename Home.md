@@ -10,7 +10,6 @@ struct JSONData: Decodable {
     let ingredients: [IngredientModel]
 }
 
-
 VIEW MODEL
 class ViewModel: ObservableObject {
     @Published var ingredientList = [IngredientModel]()
@@ -21,7 +20,6 @@ class ViewModel: ObservableObject {
             let decoder = JSONDecoder()
             if let jsonData = try? decoder.decode(JSONData.self, from: data) {
                 ingredientList = jsonData.ingredients
-//                print(ingredientList)
             }
         } else {
             print("Json no encontrado")
@@ -36,7 +34,6 @@ struct ListView: View {
     
     var body: some View {
         List(model.ingredientList) { item in
-//            Text(item.name)
             RowView(ingredient: item)
         }
     }
