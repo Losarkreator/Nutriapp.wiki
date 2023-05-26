@@ -32,9 +32,7 @@ VIEW MODEL
 
 
 VISTA
-  
-***
-  struct ListView: View {
+    struct ListView: View {
     @ObservedObject var model = ViewModel()
     
     var body: some View {
