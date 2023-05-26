@@ -1,17 +1,20 @@
 Ejemplo de cómo decodificar un json local
 
 MODELO
-struct IngredientModel: Decodable, Identifiable {
-    let id: Int
-    let name: String
-    var calorias: Int
-}
-struct JSONData: Decodable {
-    let ingredients: [IngredientModel]
-}
+
+    struct IngredientModel: Decodable, Identifiable {
+        let id: Int
+        let name: String
+        var calorias: Int
+    }
+
+    struct JSONData: Decodable {
+         let ingredients: [IngredientModel]
+    }
 
 VIEW MODEL
-class ViewModel: ObservableObject {
+
+    class ViewModel: ObservableObject {
     @Published var ingredientList = [IngredientModel]()
     
     func getData() {
@@ -25,11 +28,13 @@ class ViewModel: ObservableObject {
             print("Json no encontrado")
         }
     }
-}
+    }
 
 
 VISTA
-struct ListView: View {
+  
+***
+  struct ListView: View {
     @ObservedObject var model = ViewModel()
     
     var body: some View {
@@ -41,4 +46,4 @@ struct ListView: View {
     init() {
         model.getData()
     }
-}
+    }
