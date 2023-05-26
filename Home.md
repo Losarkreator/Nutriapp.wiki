@@ -1,0 +1,1 @@
+Ejemplo de cómo decodificar un json local
